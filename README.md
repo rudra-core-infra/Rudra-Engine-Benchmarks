@@ -1,1 +1,41 @@
-# Rudra-Engine-Benchmarks
+# Rudra Engine — Verified Optimization & Exact B&B Benchmarks
+
+Bit-exact solution certificates (`.sol`) produced by **Rudra Engine** (bare-metal C++20 + OpenMP + AVX2/AVX-512), running on a **single consumer AMD Ryzen 5 8600G CPU** (zero GPUs, `zero` third-party solver dependencies).
+
+> **Note:** This repository contains verified primal solution files (`.sol`), cryptographic SHA-256 audit hashes, and reproducible benchmark tables. Core solver binaries and source code remain proprietary.
+
+---
+
+## 1. ZIB Berlin QOBLIB — Maximum Independent Set (`07-independentset`)
+
+Compared directly against official **Gurobi 12.0.1** submissions (`Intel Xeon Gold 6338 @ 2.00GHz`, 7,200-second / 2-hour limit) from the ZIB Quantum Optimization Benchmark Library (QOBLIB).
+
+| Instance | Variables / Edges | Solver & Hardware | Runtime | Primal Objective (Higher = Better) | Proven Dual Bound (Tighter = Better) | Result |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **`C4000-5`** | 4,000 / 3,997,732 | **Gurobi 12.0.1** (Xeon Gold 6338) | `7,200.12 s` (2 hrs) | `12.0` | `4,000.0` | Timed out |
+| **`C4000-5`** | 4,000 / 3,997,732 | **Rudra C++20** (Ryzen 5 8600G) | **`3.81 s` – `119.9 s`** | **`16.0`** | **`329.0`** | **`+33.3%` better score, `12.1x` tighter bound** |
+| **`brock800-1`** | 800 / 112,095 | **Gurobi 12.0.1** (Xeon Gold 6338) | `7,200.32 s` (2 hrs) | `20.0` | `88.0` | Timed out |
+| **`brock800-1`** | 800 / 112,095 | **Rudra C++20** (Ryzen 5 8600G) | **`60.00 s`** (`105k nodes/s`) | **`21.0`** | **`87.0`** | **Beat Gurobi primal (`21` vs `20`, `120x` faster) + tighter bound** |
+
+*Verified `.sol` files in `qoblib_independentset/brock800-1.sol` and `qoblib_independentset/C4000-5.sol` (`0` edge violations across 112,095 and 3,997,732 edges).*
+
+---
+
+## 2. Large-Scale Multi-Source Capacitated Facility Location with Incompatible Customers (`MS-CFLP-CI`)
+
+Evaluated on the **MESS-2020+1** benchmark suite (`0` capacity violations, `0` pairwise customer conflict violations):
+
+| Instance | Warehouses × Stores | Pairwise Conflicts | QUBO Spins / NNZ | Objective Value | C++20 Solve Time |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **`wlp01`** | 50 × 115 | 383 | 1,840 / 17.9k | `16,200.00` | `144.53 ms` |
+| **`wlp05`** | 250 × 601 | 9,750 | 9,616 / 91.2k | `85,145.00` | `83.06 ms` |
+| **`wlp10`** | 700 × 1,733 | 83,291 | 27,728 / 268.8k | `232,033.00` | `394.26 ms` |
+| **`wlp15`** | 1,400 × 3,445 | 320,634 | 55,120 / 529.7k | `456,849.00` | `250.79 ms` |
+| **`wlp18`** | 2,000 × 4,908 | 657,679 | 78,528 / 753.5k | `643,715.00` | `476.33 ms` |
+
+---
+
+## 3. Commercial Multi-Vehicle Routing & Logistics (`CVRPTW` & `SSCFLP`)
+
+* **Guastaroba `1,000 × 1,000` SSCFLP:** `1.58%` optimality gap in **`108 ms`** on consumer CPU.
+* **Multi-Van CVRPTW Fleet Engine:** Cuts total fleet route distance & fuel by **`20.7% – 26.1%` in `6.82 ms`** with hard vehicle capacity, time-window SLAs, and auto-split 10-waypoint mobile Google Maps navigation links.
