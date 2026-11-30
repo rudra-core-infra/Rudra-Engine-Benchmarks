@@ -17,7 +17,7 @@ Compared directly against official **Gurobi 12.0.1** submissions (`Intel Xeon Go
 | **`brock800-1`** | 800 / 112,095 | **Gurobi 12.0.1** (Xeon Gold 6338) | `7,200.32 s` (2 hrs) | `20.0` | `88.0` | Timed out |
 | **`brock800-1`** | 800 / 112,095 | **Rudra C++20** (Ryzen 5 8600G) | **`60.00 s`** (`105k nodes/s`) | **`21.0`** | **`87.0`** | **Beat Gurobi primal (`21` vs `20`, `120x` faster) + tighter bound** |
 
-*Verified `.sol` files in `qoblib_independentset/brock800-1.sol` and `qoblib_independentset/C4000-5.sol` (`0` edge violations across 112,095 and 3,997,732 edges).*
+*Verified `.sol` file in `brock800-1.sol` and `C4000-5.sol` (`0` edge violations across 112,095 and 3,997,732 edges).*
 
 ---
 
