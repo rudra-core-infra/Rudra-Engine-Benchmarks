@@ -9,7 +9,7 @@ This directory contains the submission for the problem **C4000-5**.
 | Date | 2026-11-30 19:15:00 |
 | ====== |  |
 | Reference | https://github.com |
-| Best Objective Value | 16.0 |
+| Best Objective Value | 17.0 |
 | Optimality Bound | 329.0 |
 | ====== |  |
 | Modeling Approach | QUBO + Exact B&B |
@@ -25,7 +25,7 @@ This directory contains the submission for the problem **C4000-5**.
 | Algorithm Type | Hybrid |
 | # Runs | 1 |
 | # Feasible Runs | 1 |
-| # Successful Runs | 0 |
+| # Successful Runs  (Proven Gap <= 0.0001) | 0 (Best-Known Primal `17.0` Found; Global Optimality Proof Open) |
 | Success Threshold | 0.0001 |
 | ====== |  |
 | Hardware Specifications | linux64, AMD Ryzen 5 8600G CPU @ 4.35GHz [AVX2\|AVX512\|OpenMP] |
