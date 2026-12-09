@@ -25,7 +25,7 @@ This directory contains the submission for the problem **brock800-1**.
 | Algorithm Type | Hybrid |
 | # Runs | 1 |
 | # Feasible Runs | 1 |
-| # Successful Runs | 0 |
+| # Successful Runs (Proven Gap <= 0.0001) | 0 (Best-known feasible primal `21` found; global optimality proof open) |
 | Success Threshold | 0.0001 |
 | ====== |  |
 | Hardware Specifications | linux64, AMD Ryzen 5 8600G CPU @ 4.35GHz [AVX2\|AVX512\|OpenMP] |
