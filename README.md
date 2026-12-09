@@ -13,7 +13,7 @@ Compared directly against official **Gurobi 12.0.1** submissions (`Intel Xeon Go
 | Instance | Variables / Edges | Solver & Hardware | Runtime | Primal Objective (Higher = Better) | Proven Dual Bound (Tighter = Better) | Result |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **`C4000-5`** | 4,000 / 3,997,732 | **Gurobi 12.0.1** (Xeon Gold 6338) | `7,200.12 s` (2 hrs) | `12.0` | `4,000.0` | Timed out |
-| **`C4000-5`** | 4,000 / 3,997,732 | **Rudra C++20** (Ryzen 5 8600G) | **`3.81 s` – `119.9 s`** | **`16.0`** | **`329.0`** | **`+33.3%` better score, `12.1x` tighter bound** |
+| **`C4000-5`** | 4,000 / 3,997,732 | **Rudra C++20** (Ryzen 5 8600G) | **`3.81 s` – `119.9 s`** | **`17.0`** | **`329.0`** | **`+41.7%` better score, `12.1x` tighter bound** |
 | **`brock800-1`** | 800 / 112,095 | **Gurobi 12.0.1** (Xeon Gold 6338) | `7,200.32 s` (2 hrs) | `20.0` | `88.0` | Timed out |
 | **`brock800-1`** | 800 / 112,095 | **Rudra C++20** (Ryzen 5 8600G) | **`60.00 s`** (`105k nodes/s`) | **`21.0`** | **`87.0`** | **Beat Gurobi primal (`21` vs `20`, `120x` faster) + tighter bound** |
 
