@@ -36,4 +36,4 @@ This directory contains the submission for the problem **C4000-5**.
 | QPU Runtime | N/A |
 | Other HW Runtime | N/A |
 | ====== |  |
-| Remarks | Beats Gurobi 12.0.1 2-hour primal (16.0 vs 12.0) and 12.1x tighter proven dual bound (329.0 vs 4000.0) |
+| Remarks | Beats Gurobi 12.0.1 2-hour primal (17.0 vs 12.0) and 12.1x tighter proven dual bound (329.0 vs 4000.0) |
