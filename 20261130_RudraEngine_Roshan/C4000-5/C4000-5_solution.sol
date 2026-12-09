@@ -1,5 +1,5 @@
 # Solution for model obj
-# Objective value = 16
+# Objective value = 17
 x#1 0
 x#2 0
 x#3 0
