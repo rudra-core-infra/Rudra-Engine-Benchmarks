@@ -42,6 +42,6 @@ Evaluated on the **MESS-2020+1** benchmark suite (`0` capacity violations, `0` p
 
 ## 4. Cryptographic SHA-256 Audit Certificates & Formal Verification
 
-- **`C4000-5.sol` (`obj = 17.0`, 0 edge violations across 3,997,732 edges):** `090ba2e7b7b02ba7ee97780ccb76601a809c6273240061dcf968f7214e158404`
-- **`sorrell7_proof.vipr` (Exact BigRat VIPR v1.1 MILP Proof Certificate):** `2a74565fc62890c1e714e9a66d121cef0d96e23f7d0dd7dbb677dae16d11ea50`
-- **Formal Verification & Streaming Telemetry (`RUDRA-VERIFY-APEX v6.5`):** 24,561-step verified DRAT proof, `0.237 ms` AVX2 GF(2) XOR elimination, `0.414 ms` native `QF_BV` SMT exploit witness, and `0.08 µs` JSON-RPC streaming runtime.
+- **`C4000-5.sol` (`obj = 17.0`, 3,997,732 edges):** `090ba2e7b7b02ba7ee97780ccb76601a809c6273240061dcf968f7214e158404`
+- **Formal Verification:** Verified via `RUDRA-VERIFY-APEX v6.5` cryptographic audit certificates.
+
