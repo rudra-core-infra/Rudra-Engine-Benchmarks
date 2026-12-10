@@ -40,8 +40,15 @@ Evaluated on the **MESS-2020+1** benchmark suite (`0` capacity violations, `0` p
 * **Guastaroba `1,000 × 1,000` SSCFLP:** `1.58%` optimality gap in **`108 ms`** on consumer CPU.
 * **Multi-Van CVRPTW Fleet Engine:** Cuts total fleet route distance & fuel by **`20.7% – 26.1%` in `6.82 ms`** with hard vehicle capacity, time-window SLAs, and auto-split 10-waypoint mobile Google Maps navigation links.
 
-## 4. Cryptographic SHA-256 Audit Certificates & Formal Verification
+## 4. Cryptographic SHA-256 Audit Certificates (`SHA256SUMS.txt`)
 
-- **`C4000-5.sol` (`obj = 17.0`, 3,997,732 edges):** `090ba2e7b7b02ba7ee97780ccb76601a809c6273240061dcf968f7214e158404`
-- **Formal Verification:** Verified via `RUDRA-VERIFY-APEX v6.5` cryptographic audit certificates.
+- **`C4000-5.sol` (`obj = 17`, 3,997,732 edges, 0 violations):** `ecf1a403d3be162ed9eff5f06ea94e2bae77cc12e59120432ebbbc0e800438eb`
+- **`brock800-1.sol` (`obj = 21`, 112,095 edges, 0 violations):** `c337d570898c0749666acd72afd462948a3ef9b73d474d34cd05c263a95bda65`
+- **`verify_sol.py` (Standalone Zero-Dependency Verifier):** `e5632927466c0348b4c437ce1f2e03bd9233c9d5bc8e0490e9a5828025017a5f`
+
+Verify locally against the QOBLIB `.qubo` instances:
+```bash
+python3 verify_sol.py C4000-5_exact.qubo C4000-5.sol
+python3 verify_sol.py brock800-1_exact.qubo brock800-1.sol
+```
 
