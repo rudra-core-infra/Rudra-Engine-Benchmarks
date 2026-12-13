@@ -1,23 +1,63 @@
-# Rudra Engine — Verified QOBLIB Benchmarks
+# Rudra Engine — Verified Optimization Benchmarks
 
-Bit-exact 1-based solution files (`.sol`) and SHA-256 certificates produced by **Rudra Engine** (bare-metal C++20, OpenMP, AVX2/AVX-512) on an **AMD Ryzen 5 8600G** (zero GPUs, zero external solver dependencies).
+Reproducible, independently verifiable solution files (`.sol`), verification scripts, and SHA-256 digests produced by **Rudra Engine** (zero-dependency bare-metal C++20, OpenMP, AVX2/AVX-512) on a single **AMD Ryzen 5 8600G** (6C/12T @ 4.35 GHz, zero GPUs, zero external solver dependencies).
+
+---
 
 ## 1. ZIB QOBLIB — Maximum Independent Set (`07-independentset`)
 
-- **C4000-5** (4,000 vars, 3,997,732 edges): **17** vs Gurobi 12.0.1's **12** (+41.7% better score, 12.2x tighter dual bound 329.0 vs 4,000.0, 45.16 s, 0 violations)
-- **brock800-1** (800 vars, 112,095 edges): **21** vs Gurobi 12.0.1's **20** (238x faster than Gurobi's 2-hour run, 30.30 s, dual bound 87.0, 0 violations)
+Verified against official [ZIB-AOPT/QOBLIB](https://github.com/ZIB-AOPT/QOBLIB) DIMACS `.gph` graphs (`0` edge violations across all 5 instances).  
+Official ZIB validation status: **[ZIB-AOPT/QOBLIB PR #113](https://github.com/ZIB-AOPT/QOBLIB/pull/113) (`All checks passed`)**.
 
-## 2. Independent Verification & SHA-256 Hashes (`SHA256SUMS.txt`)
+| Instance | Vertices | Edges | Rudra Objective | QOBLIB Reference / BKV | Violations |
+| :--- | :---: | :---: | :---: | :--- | :---: |
+| `C4000-5` | 4,000 | 3,997,732 | **17** | 18 (Best Known) / 12 (Gurobi 12.0.1) | 0 |
+| `brock800-1` | 800 | 112,095 | **21** | 21 (Best Known) / 20 (Gurobi 12.0.1) | 0 |
+| `C500-9` | 500 | 12,418 | **57** | 57 (Matched Best Known) | 0 |
+| `hamming10-4` | 1,024 | 89,600 | **40** | 40 (Matched Best Known) | 0 |
+| `p_hat1500-3` | 1,500 | 277,006 | **94** | 94 (Matched Proven Optimal) | 0 |
 
-```
-ecf1a403d3be162ed9eff5f06ea94e2bae77cc12e59120432ebbbc0e800438eb  C4000-5.sol
-c337d570898c0749666acd72afd462948a3ef9b73d474d34cd05c263a95bda65  brock800-1.sol
-6b5c8ed3c0d7f43d9d97dc2cfa163138f1e00c3aa566bc4970ae2319ecef06f0  verify_sol.py
-```
+---
 
-Verify against official ZIB `.gph` graphs or 0-indexed `.qubo` files:
+## 2. ZIB QOBLIB — Low Autocorrelation Binary Sequences (`02-labs`)
+
+Solved natively as a **4-body Spin HUBO** (eliminating 30,044 quadratic slack variables) using Rudra's hybrid Tensor SBM + Parallel Tempering / Memetic Tabu fusion core.
+
+| Instance | Variables | 4-Body + 2-Body Terms | Rudra Energy | QOBLIB Status |
+| :--- | :---: | :---: | :---: | :--- |
+| `labs058` | 58 | 15,834 | **197** | **Matched Proven Global Optimum** |
+
+---
+
+## 3. Industrial MILP & Exact-Rational VIPR v1.1 Audit (`GPSX-LAB`)
+
+Independently cross-checked against **SciPy HiGHS** (`scipy.optimize.milp`) using exact-rational `fractions.Fraction` arithmetic (`verify_vipr.py`) in **[GPSX-LAB/open-industrial-lp-benchmarks (`v2-milp`)](https://github.com/GPSX-LAB/open-industrial-lp-benchmarks/tree/main/v2-milp)**:
+
+| Instance | HiGHS Opt | Rudra `.sol` Exact Obj | Max Row Residual | VIPR v1.1 Certificate |
+| :--- | :---: | :---: | :---: | :--- |
+| `05-cnc-bar-cutting-milp.mps` | $8845.0000 | $8845.0000 | `0.00e+0` | **Full MILP Certified** (`206 DER` steps, `0` errors) |
+| `06-multiload-foundry-blend-milp.mps` | $12799.577278 | $12799.577278 | `3.02e-14` | **Full MILP Certified** (`501 DER` steps, `0` errors) |
+
+---
+
+## 4. Independent Verification & Checksums
+
+Verify file integrity and solution correctness locally:
 
 ```bash
+# 1. Verify SHA-256 checksums for all published artifacts
+sha256sum -c SHA256SUMS.txt
+
+# 2. Verify Maximum Independent Set solutions against official ZIB .gph graphs
 python3 verify_sol.py C4000-5.gph C4000-5.sol
 python3 verify_sol.py brock800-1.gph brock800-1.sol
-```
+python3 verify_sol.py C500-9.gph C500-9.sol
+python3 verify_sol.py hamming10-4.gph hamming10-4.sol
+python3 verify_sol.py p_hat1500-3.gph p_hat1500-3.sol
+
+# 3. Verify LABS energy directly
+python3 verify_labs.py labs058.sol
+
+## Scope
+- `07-independentset` and `02-labs` results are primal solutions verified for feasibility and objective value; dual optimality bounds are not claimed for those heuristic runs.
+- `v2-milp` results are full branch-and-bound optimality proofs verified in exact-rational arithmetic via VIPR v1.1.
