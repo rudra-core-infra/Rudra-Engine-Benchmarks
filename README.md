@@ -44,6 +44,7 @@ Independently cross-checked against **SciPy HiGHS** (`scipy.optimize.milp`) usin
 
 Verify file integrity and solution correctness locally:
 
+```bash
 # 1. Verify SHA-256 checksums for all published artifacts
 sha256sum -c SHA256SUMS.txt
 
@@ -56,7 +57,7 @@ python3 verify_sol.py p_hat1500-3.gph p_hat1500-3.sol
 
 # 3. Verify LABS energy directly
 python3 verify_labs.py labs058.sol
-
+```
 ## Scope
 - `07-independentset` and `02-labs` results are primal solutions verified for feasibility and objective value; dual optimality bounds are not claimed for those heuristic runs.
 - `v2-milp` results are full branch-and-bound optimality proofs verified in exact-rational arithmetic via VIPR v1.1.
