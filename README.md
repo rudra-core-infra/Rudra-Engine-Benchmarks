@@ -44,7 +44,6 @@ Independently cross-checked against **SciPy HiGHS** (`scipy.optimize.milp`) usin
 
 Verify file integrity and solution correctness locally:
 
-```bash
 # 1. Verify SHA-256 checksums for all published artifacts
 sha256sum -c SHA256SUMS.txt
 
