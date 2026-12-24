@@ -46,7 +46,7 @@ Independently cross-checked against **SciPy HiGHS** (`scipy.optimize.milp`) usin
 | :--- | :---: | :---: | :---: | :--- | :---: | :--- |
 | `sorrell3` | 1,024 | 169,162 | **16** (`-16`) | 16 (Matched Proven Optimal) | **8.08s** | 0 violations (`sorrell3.sol`, `sorrell3_cert.json`) |
 | `sorrell4` | 2,048 | 504,451 | **24** (`-24`) | 24 (Matched Proven Optimal, `hard`) | **15.97s** | 0 violations (`sorrell4.sol`, `sorrell4_cert.json`) |
-| `sorrell7` | 2,048 | 39,424 | **198** (`-198`) | 198 (Matched Open BKV) | **120.24s** | 0 violations (`sorrell7.sol`, `sorrell7_cert.json`) |
+| `sorrell7` | 2,048 | 39,424 | **198** (`-198`) | 198 (Matched Open BKV) | **30.16s** | 0 violations (`sorrell7.sol`, `sorrell7_cert.json`) |
 | `sorrell8` | 2,046 | 18,944 | **350** (`-350`) | 350 (Matched Proven Optimal) | **5.17s** | 0 violations (`sorrell8.sol`, `sorrell8_cert.json`) |
 
 
