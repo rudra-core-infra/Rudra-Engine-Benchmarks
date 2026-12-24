@@ -40,7 +40,14 @@ Independently cross-checked against **SciPy HiGHS** (`scipy.optimize.milp`) usin
 
 ---
 
-## 4. Independent Verification & Checksums
+## 4. MIPLIB 2017 — Open Maximum Independent Set (`sorrell7`)
+
+| Instance | Vertices | Edges | Rudra Primal (`-Obj`) | MIPLIB 2017 BKV | Time | Verification |
+|---|---:|---:|---:|---:|---:|---|
+| `sorrell7` | 2,048 | 39,424 | **198** (`-198`) | 198 (`-198`, Open) | 120.2s | **0 edge violations** (`sorrell7.sol`, `sorrell7_cert.json`) |
+
+
+## 5. Independent Verification & Checksums
 
 Verify file integrity and solution correctness locally:
 
@@ -58,11 +65,6 @@ python3 verify_sol.py p_hat1500-3.gph p_hat1500-3.sol
 # 3. Verify LABS energy directly
 python3 verify_labs.py labs058.sol
 ```
-## 4. MIPLIB 2017 — Open Maximum Independent Set (`sorrell7`)
-
-| Instance | Vertices | Edges | Rudra Primal (`-Obj`) | MIPLIB 2017 BKV | Time | Verification |
-|---|---:|---:|---:|---:|---:|---|
-| `sorrell7` | 2,048 | 39,424 | **198** (`-198`) | 198 (`-198`, Open) | 120.2s | **0 edge violations** (`sorrell7.sol`, `sorrell7_cert.json`) |
 
 ## Scope
 - `07-independentset` and `02-labs` results are primal solutions verified for feasibility and objective value; dual optimality bounds are not claimed for those heuristic runs.
